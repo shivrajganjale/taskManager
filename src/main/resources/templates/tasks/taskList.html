@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Show TaskList</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+</head>
+<body>
+<div th:replace="~{common/header::header}"></div>
+
+<div class="task-list">
+    <h2 class="text-center">Task List</h2>
+</div>
+<div th:if="${param.success}">
+    <div class="alert alert-success alert-dismissible" role="alert">
+       Task added successfully!!!
+        <button type="button" class="btn-close" data-bs-close="alert" aria-label="close"></button>
+    </div>
+</div>
+
+<div th:if="${param.deleted}">
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        Task deleted successfully!
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+
+    </div>
+</div>
+
+<div th:if="${param.updated}">
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        Task Updated successfully!
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+
+    </div>
+</div>
+
+
+
+<div class="container">
+    <div class="row">
+<table>
+    <thead>
+    <tr>
+        <th scope="col" >#</th>
+        <th scope="col" >Name</th>
+        <th scope="col" >Description</th>
+        <th scope="col" >Start Date</th>
+        <th scope="col" >End Date</th>
+        <th scope="col" >Priority</th>
+        <th scope="col" >Status</th>
+        <th scope="col" >Action</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="task,taskStat:${tasks}">
+        <td th:text="${taskStat.count}"></td>
+        <td th:text="${task.name}"></td>
+        <td th:text="${task.description}"></td>
+        <td th:text="${task.startDate}"></td>
+        <td th:text="${task.endDate}"></td>
+        <td th:text="${task.priority}"></td>
+        <td th:text="${task.status}"></td>
+        <td>
+            <a th:href="@{/tasks/edit/{id}(id=${task.id})}" class="btn btn-info">Edit</a>
+
+            <a th:href="@{/tasks/delete/{id}(id=${task.id})}"
+               class="btn btn-danger"
+               onclick="return confirm('Are you sure you want to delete this task?');">
+                Delete
+            </a>
+
+            <form th:action="@{'/tasks/' + ${task.id} + '/complete'}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-success btn-sm"
+                        th:disabled="${task.completed}">
+                    <span th:text="${task.completed} ? 'Completed' : 'Mark as Completed'"></span>
+                </button>
+            </form>
+
+
+        </td>
+
+    </tr>
+    </tbody>
+</table>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+
+</body>
+</html>
